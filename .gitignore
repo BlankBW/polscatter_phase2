@@ -1,0 +1,9 @@
+.cache/*
+!.cache/classification-initial/
+!.cache/simulation-initial/
+!.cache/2d_preprint/
+.cache/2d_preprint/*
+!.cache/2d_preprint/build.py
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.6.1
+miepython==3.0.2
+scattnlay==2.4
+matplotlib==3.9.4
+Pillow==11.3.0
+psutil==6.1.1
+threadpoolctl==3.5.0

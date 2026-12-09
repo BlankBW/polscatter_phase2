@@ -1,0 +1,41 @@
+{
+  "source": "D:\\Desktop\\Polarization_Baseline_Kit\\Phase1\\20261201_R01",
+  "camera": {
+    "phase_angles": [
+      0,
+      135,
+      45,
+      90
+    ],
+    "roi_xywh": [
+      1050,
+      920,
+      300,
+      300
+    ],
+    "qc_roi_xywh": [
+      750,
+      620,
+      900,
+      900
+    ],
+    "gain_by_phase": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "saturation_dn": 255,
+    "min_s0_dn": 0.0,
+    "dark_sigma_factor": 3.0,
+    "note": "Phase mapping and ROI from Phase1 v01. Gains are unity placeholders. Set per-wavelength overrides after calibration.",
+    "wavelength_overrides": {}
+  },
+  "rotation_sign": 1,
+  "dark_frames": 20,
+  "dark_clip_pixels": 0,
+  "dark_S0_sd": 1.0874677442879843e-05,
+  "zero_clipping_and_angle_checks_passed": false,
+  "return_S0_change_pct": 1.271352023147343,
+  "return_DoLP_change": -0.05319228356384209
+}

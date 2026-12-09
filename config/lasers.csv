@@ -1,0 +1,4 @@
+id,nominal_nm,measured_nm,enabled,calibration
+blue,450,,1,planned
+green,525,,1,phase1_only
+red,680,,1,planned
