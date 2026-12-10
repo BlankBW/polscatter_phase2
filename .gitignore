@@ -5,5 +5,6 @@
 .cache/2d_preprint/*
 !.cache/2d_preprint/build.py
 .venv/
+results/phase2-*/
 __pycache__/
 *.pyc

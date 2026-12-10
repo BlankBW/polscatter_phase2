@@ -1,0 +1,261 @@
+[
+  {
+    "parent": "parent-000",
+    "template": "000-sphere",
+    "shape": "sphere",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "scattnlay 2.4",
+    "finest_voxel_grid": null,
+    "orientation_count": null,
+    "dimensions_um": [
+      3.0,
+      3.0,
+      3.0
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-sphere",
+    "shape": "sphere",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "scattnlay 2.4",
+    "finest_voxel_grid": null,
+    "orientation_count": null,
+    "dimensions_um": [
+      3.0,
+      3.0,
+      3.0
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-sphere",
+    "shape": "sphere",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "scattnlay 2.4",
+    "finest_voxel_grid": null,
+    "orientation_count": null,
+    "dimensions_um": [
+      3.0,
+      3.0,
+      3.0
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-oblate_control",
+    "shape": "oblate_control",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "pytmatrix 0.3.2",
+    "finest_voxel_grid": null,
+    "orientation_count": 32,
+    "dimensions_um": [
+      3.3787436413308187,
+      3.3787436413308187,
+      2.3651205489315728
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-oblate_control",
+    "shape": "oblate_control",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "pytmatrix 0.3.2",
+    "finest_voxel_grid": null,
+    "orientation_count": 32,
+    "dimensions_um": [
+      3.3787436413308187,
+      3.3787436413308187,
+      2.3651205489315728
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-rounded_grain",
+    "shape": "rounded_grain",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.83,
+      0.69
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "finest_voxel_grid": 48,
+    "orientation_count": 32,
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      3.6505661014926956,
+      3.0291931480471304,
+      2.485491813782261
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "finest_voxel_grid": 80,
+    "orientation_count": 32,
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.356375961669082,
+      2.7880806154682123,
+      2.2653155000679224
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "finest_voxel_grid": 80,
+    "orientation_count": 32,
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.356375961669082,
+      2.7880806154682123,
+      2.2653155000679224
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-flake",
+    "shape": "flake",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.84,
+      0.25
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "finest_voxel_grid": 80,
+    "orientation_count": 32,
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.402631572761158,
+      4.08847794695439,
+      1.1681365562726829
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-rod",
+    "shape": "rod",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.48,
+      0.48
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "finest_voxel_grid": 48,
+    "orientation_count": 32,
+    "core_volume_fraction": 0.8021712907117008,
+    "dimensions_um": [
+      4.90309748889857,
+      2.451548744449285,
+      2.451548744449285
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-disc",
+    "shape": "disc",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      0.38
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "finest_voxel_grid": 64,
+    "orientation_count": 32,
+    "core_volume_fraction": 0.8011185168160576,
+    "dimensions_um": [
+      4.140416141537696,
+      4.140416141537696,
+      1.6173500552881626
+    ]
+  }
+]

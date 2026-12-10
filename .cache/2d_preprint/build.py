@@ -5,6 +5,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
+# 注册支持中文的系统字体，供三页 A4 记录单使用。
 for name, filename in [('reg', 'Deng.ttf'), ('bold', 'Dengb.ttf')]:
     pdfmetrics.registerFont(TTFont(name, 'C:/Windows/Fonts/' + filename))
 out = Path('output/pdf/phase2d_bench_record.pdf')
@@ -16,12 +17,15 @@ L,R = 37, W-37
 wide = R-L
 ink, teal, faint, line = '#152F3A','#195967','#ECF2F2','#A5B5B9'
 
+# 按距页顶的坐标排字，换算到 PDF 的左下角坐标系；可检查文字是否超出栏宽。
 def txt(x,t,value,size=10,face='reg',color=ink,maxw=None):
     if maxw is not None:
         assert pdfmetrics.stringWidth(value,face,size) <= maxw, value
     c.setFillColor(HexColor(color)); c.setFont(face,size); c.drawString(x,H-t,value)
+# 绘制表格线或留给手写的横线。
 def rule(x,y,x2,y2,colour=line):
     c.setStrokeColor(HexColor(colour)); c.setLineWidth(.55); c.line(x,H-y,x2,H-y2)
+# 为每页布置统一页眉、标题、页脚和页码。
 def page(n,title,sub):
     txt(L,39,'海洋悬浮颗粒分类研究   /   阶段 2D',10,'bold',teal)
     txt(L,79,title,24,'bold')
@@ -29,14 +33,17 @@ def page(n,title,sub):
     rule(L,119,R,119,teal)
     rule(L,798,R,798); txt(L,815,'无膜光路  /  现场记录单',9,color=teal)
     txt(R-23,815,f'{n} / 3',9,color=teal)
+# 绘制表单中的分段标题。
 def heading(top,label):
     txt(L,top,label,14,'bold',teal)
+# 把一行分成等宽的手写字段，分别画标签与填写线。
 def entries(top,labels):
     cols=len(labels); col=wide/cols
     for i,label in enumerate(labels):
         x=L+i*col
         txt(x,top,label,9,color=teal,maxw=col-10)
         rule(x,top+23,x+col-(10 if i<cols-1 else 0),top+23)
+# 按指定列宽绘制表头和网格。单元格可预填组名，其余留给现场填写。
 def table(top,widths,heads,rows,rowh=34):
     assert abs(sum(widths)-wide)<.01
     hh=24
@@ -52,9 +59,11 @@ def table(top,widths,heads,rows,rowh=34):
     rule(R,top,R,bottom)
     for y in [top,top+hh]+[top+hh+(i+1)*rowh for i in range(len(rows))]:
         rule(L,y,R,y)
+# 逐行排版现场提示，并检查行宽。
 def note(top,lines):
     for i,l in enumerate(lines): txt(L,top+i*16,l,10,maxw=wide)
 
+# 第一页面向整套光路，记录激光、相机及几何配置。
 page(1,'光路与仪器登记','每套光路填一页。重新对光或更改接收几何时，另建配置编号，保留前一批的原始记录。')
 entries(144,['光路配置编号','建批日期 / 时间','操作者'])
 entries(198,['前一配置编号及调整内容','光路照片 / 示意图 / 批次路径'])
@@ -68,6 +77,7 @@ entries(648,['四相位映射及依据','观察方向及转角正负号','光斑
 entries(701,['每波长响应标定状态 / 采用的配置文件','工作条件 / 功率记录位置'])
 note(771,['实测中心波长留给仪器读数。尚无读数时，可在标定依据栏注明“待测”。'])
 c.showPage()
+# 第二页记录 525 nm 三角度及其质控数据。
 page(2,'525 nm 无膜角度复测','每次独立复测填一页。依次采同设置暗场、首次零位、独立角度、回零，保留全部原始 TIFF。')
 entries(144,['光路配置编号 / 批次','日期 / 操作者','旋转正方向（+1 或 -1）'])
 entries(195,['相机配置文件 / 原始目录','曝光 / µs、增益 / dB','试拍文件 / 档位'])
@@ -80,6 +90,7 @@ entries(694,['回零 S0 变化 / %','回零 DoLP 差（末减初）','质控结�
 note(752,['核对暗场与三组亮场外 ROI 零触顶，独立 22.5° 与回零的相对角误差均在 ±3° 内。',
           '记录复测偏差及结果目录，原批次保留。'])
 c.showPage()
+# 第三页用于每个日期和波长的匹配空白记录。
 page(3,'匹配空白与跨日波动','每个日期、每条实际启用激光各填一页。同一光路、介质和采集设置的记录归入同一份跨日清单。')
 entries(144,['光路配置编号 / settings_id','实际日期 / 操作者','波长 / nm（注明标称或实测）'])
 entries(195,['比色皿编号 / 光程 / 朝向','空白介质 / 批号或配制记录'])

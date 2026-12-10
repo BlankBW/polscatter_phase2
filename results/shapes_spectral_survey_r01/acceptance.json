@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "mode": "survey",
+  "design_id": "d422d639a9c3e3e225ed5095dae85aa6d02f032880d289efd9484f443d9f324c",
+  "adda_sha256": "90c5f6d41fb7c43bc4de3bacc80751fdc4bf93678982e1a7ded1d0c4ea8e2b7a",
+  "checks": 950,
+  "failed": 342
+}

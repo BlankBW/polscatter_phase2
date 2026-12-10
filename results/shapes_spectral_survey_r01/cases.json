@@ -1,0 +1,1187 @@
+[
+  {
+    "parent": "parent-000",
+    "template": "000-sphere",
+    "shape": "sphere",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.0,
+      3.0,
+      3.0
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-sphere",
+    "shape": "sphere",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.0,
+      3.0,
+      3.0
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-sphere",
+    "shape": "sphere",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.0,
+      3.0,
+      3.0
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-oblate_control",
+    "shape": "oblate_control",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      3.3787436413308187,
+      3.3787436413308187,
+      2.3651205489315728
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-oblate_control",
+    "shape": "oblate_control",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      3.3787436413308187,
+      3.3787436413308187,
+      2.3651205489315728
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-rounded_grain",
+    "shape": "rounded_grain",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.83,
+      0.69
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      3.719464206617216,
+      2.94457583023863,
+      2.3246651291357603
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.2608462607822775,
+      2.711447620497813,
+      2.3240979604266965
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.2608462607822775,
+      2.711447620497813,
+      2.3240979604266965
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-flake",
+    "shape": "flake",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.84,
+      0.25
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.457660052136412,
+      3.9692073106446633,
+      0.9923018276611658
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-rod",
+    "shape": "rod",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      0.48,
+      0.48
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8028846153846154,
+    "dimensions_um": [
+      4.897197245546945,
+      2.4485986227734724,
+      2.4485986227734724
+    ]
+  },
+  {
+    "parent": "parent-000",
+    "template": "000-disc",
+    "shape": "disc",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.0,
+    "axes": [
+      1,
+      1,
+      0.38
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 525,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8053097345132744,
+    "dimensions_um": [
+      4.161361793327457,
+      4.161361793327457,
+      1.733900747219774
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-sphere",
+    "shape": "sphere",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.25,
+      3.25,
+      3.25
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-sphere",
+    "shape": "sphere",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.25,
+      3.25,
+      3.25
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-sphere",
+    "shape": "sphere",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.25,
+      3.25,
+      3.25
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-oblate_control",
+    "shape": "oblate_control",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      3.66030561144172,
+      3.66030561144172,
+      2.562213928009204
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-oblate_control",
+    "shape": "oblate_control",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      3.66030561144172,
+      3.66030561144172,
+      2.562213928009204
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-rounded_grain",
+    "shape": "rounded_grain",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      0.83,
+      0.69
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.065784225999206,
+      3.3881535216660055,
+      2.8799304934161043
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.784006633117489,
+      3.4792775513581735,
+      2.6094581635186302
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.784006633117489,
+      3.4792775513581735,
+      2.6094581635186302
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-flake",
+    "shape": "flake",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      0.84,
+      0.25
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.574683299711038,
+      5.295949134725485,
+      1.672404989913311
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-rod",
+    "shape": "rod",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      0.48,
+      0.48
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8028846153846154,
+    "dimensions_um": [
+      5.30529701600919,
+      2.652648508004595,
+      2.652648508004595
+    ]
+  },
+  {
+    "parent": "parent-001",
+    "template": "001-disc",
+    "shape": "disc",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.25,
+    "axes": [
+      1,
+      1,
+      0.38
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 526,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8053097345132744,
+    "dimensions_um": [
+      4.508141942771412,
+      4.508141942771412,
+      1.8783924761547552
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-sphere",
+    "shape": "sphere",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.5,
+      3.5,
+      3.5
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-sphere",
+    "shape": "sphere",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.5,
+      3.5,
+      3.5
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-sphere",
+    "shape": "sphere",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.5,
+      3.5,
+      3.5
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-oblate_control",
+    "shape": "oblate_control",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      3.941867581552622,
+      3.941867581552622,
+      2.759307307086835
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-oblate_control",
+    "shape": "oblate_control",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      3.941867581552622,
+      3.941867581552622,
+      2.759307307086835
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-rounded_grain",
+    "shape": "rounded_grain",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      0.83,
+      0.69
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.33595268634177,
+      3.6132939052848076,
+      2.7099704289636057
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.297065323821801,
+      3.5313768825478675,
+      2.6485326619109006
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.297065323821801,
+      3.5313768825478675,
+      2.6485326619109006
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-flake",
+    "shape": "flake",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      0.84,
+      0.25
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      6.7390628776520884,
+      5.054297158239066,
+      1.6847657194130221
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-rod",
+    "shape": "rod",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      0.48,
+      0.48
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8028846153846154,
+    "dimensions_um": [
+      5.713396786471436,
+      2.856698393235718,
+      2.856698393235718
+    ]
+  },
+  {
+    "parent": "parent-002",
+    "template": "002-disc",
+    "shape": "disc",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.5,
+    "axes": [
+      1,
+      1,
+      0.38
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 527,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8053097345132744,
+    "dimensions_um": [
+      4.854922092215367,
+      4.854922092215367,
+      2.022884205089736
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-sphere",
+    "shape": "sphere",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.75,
+      3.75,
+      3.75
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-sphere",
+    "shape": "sphere",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.75,
+      3.75,
+      3.75
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-sphere",
+    "shape": "sphere",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      3.75,
+      3.75,
+      3.75
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-oblate_control",
+    "shape": "oblate_control",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      4.223429551663523,
+      4.223429551663523,
+      2.956400686164466
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-oblate_control",
+    "shape": "oblate_control",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      4.223429551663523,
+      4.223429551663523,
+      2.956400686164466
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-rounded_grain",
+    "shape": "rounded_grain",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      0.83,
+      0.69
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.633926958816194,
+      3.861605799013495,
+      2.8962043492601213
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.51788452857119,
+      3.6785896857141265,
+      2.758942264285595
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.51788452857119,
+      3.6785896857141265,
+      2.758942264285595
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-flake",
+    "shape": "flake",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      0.84,
+      0.25
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      6.697993318803412,
+      5.241907814715714,
+      1.1648684032701586
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-rod",
+    "shape": "rod",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      0.48,
+      0.48
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8028846153846154,
+    "dimensions_um": [
+      6.12149655693368,
+      3.06074827846684,
+      3.06074827846684
+    ]
+  },
+  {
+    "parent": "parent-003",
+    "template": "003-disc",
+    "shape": "disc",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 3.75,
+    "axes": [
+      1,
+      1,
+      0.38
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 528,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8053097345132744,
+    "dimensions_um": [
+      5.201702241659322,
+      5.201702241659322,
+      2.1673759340247174
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-sphere",
+    "shape": "sphere",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      4.0,
+      4.0,
+      4.0
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-sphere",
+    "shape": "sphere",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      4.0,
+      4.0,
+      4.0
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-sphere",
+    "shape": "sphere",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      1,
+      1
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "scattnlay 2.4",
+    "dimensions_um": [
+      4.0,
+      4.0,
+      4.0
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-oblate_control",
+    "shape": "oblate_control",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      4.504991521774425,
+      4.504991521774425,
+      3.1534940652420973
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-oblate_control",
+    "shape": "oblate_control",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      1,
+      0.7
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "pytmatrix 0.3.2",
+    "dimensions_um": [
+      4.504991521774425,
+      4.504991521774425,
+      3.1534940652420973
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-rounded_grain",
+    "shape": "rounded_grain",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      0.83,
+      0.69
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      4.9325898575226095,
+      3.904966970538733,
+      3.493917815745182
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "quartz",
+    "material": "quartz",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.6522309591567295,
+      3.339954657683522,
+      3.0830350686309433
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-shared_fragment",
+    "shape": "shared_fragment",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      0.72,
+      0.58
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      5.6522309591567295,
+      3.339954657683522,
+      3.0830350686309433
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-flake",
+    "shape": "flake",
+    "label": "PS",
+    "material": "PS",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      0.84,
+      0.25
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": null,
+    "dimensions_um": [
+      7.210021561234482,
+      5.243652044534169,
+      1.9663695167003135
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-rod",
+    "shape": "rod",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      0.48,
+      0.48
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8028846153846154,
+    "dimensions_um": [
+      6.529596327395926,
+      3.264798163697963,
+      3.264798163697963
+    ]
+  },
+  {
+    "parent": "parent-004",
+    "template": "004-disc",
+    "shape": "disc",
+    "label": "algae",
+    "material": "Haptophytes: Prymnesiaceae",
+    "diameter_um": 4.0,
+    "axes": [
+      1,
+      1,
+      0.38
+    ],
+    "orientation": "isotropic",
+    "shape_seed": 529,
+    "solver": "ADDA v.1.4.0 (f34454d)",
+    "core_volume_fraction": 0.8053097345132744,
+    "dimensions_um": [
+      5.548482391103277,
+      5.548482391103277,
+      2.3118676629596986
+    ]
+  }
+]

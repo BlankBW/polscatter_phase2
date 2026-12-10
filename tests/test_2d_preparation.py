@@ -11,6 +11,7 @@ from PIL import Image
 from polscatter.data import ROOT, read_config, read_rows, write_json, write_rows
 
 
+# 把已知灰度的 2×2 单元扩展成多帧小图，用于构造可核算的 Stokes 输入。
 def write_frames(folder, cell, count):
     tile = np.array(cell, dtype="uint8").reshape(2, 2)
     image = Image.fromarray(np.tile(tile, (2, 2)))
@@ -18,8 +19,11 @@ def write_frames(folder, cell, count):
         image.save(folder / f"frame{i:02d}.tiff")
 
 
+# 使用临时目录和人工 TIFF，从正常命令行入口检查整条 2D 处理链。
 class PreparationTests(unittest.TestCase):
+    # 同时验证建批、角度复测通过与触顶失败，以及两条波长分别统计跨日空白。
     def test_two_day_batch(self):
+        # 调用与实际实验相同的脚本入口，命令一旦失败就让测试失败。
         def run(*args):
             subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, check=True,
                            stdout=subprocess.DEVNULL)
@@ -56,6 +60,7 @@ class PreparationTests(unittest.TestCase):
             run("check_retest.py", angles, "--camera", camera, "--rotation-sign", 1, "--out", failed_out)
             self.assertFalse(read_config(failed_out / "qc.json")["zero_clipping_and_angle_checks_passed"])
 
+            # 分别构造两个日期的参考空白，便于与手算的样本标准差核对。
             for row in rows:
                 day_one = "day_1/" in row["dark_glob"]
                 row["day"] = "2000-01-01" if day_one else "2000-01-02"
@@ -72,6 +77,9 @@ class PreparationTests(unittest.TestCase):
             self.assertEqual([float(r["nm"]) for r in stats], [525, 680])
             for record in stats:
                 self.assertEqual(int(record["days"]), 2)
-                np.testing.assert_allclose([float(record[k]) for k in ("Tapp_sd", "q_sd", "u_sd")],
-                                           [np.std([100, 120], ddof=1)/110, np.std([0, 1/3], ddof=1), 0])
+                self.assertEqual(float(record["Tapp_sd"]),0)
+                self.assertTrue(np.isnan(float(record["q_sd"])))  # First day is unpolarized.
+            for record in read_rows(reduced / "reference_drift.csv"):
+                np.testing.assert_allclose([float(record[k]) for k in ("relative_reference_I_sd","reference_q_sd","reference_u_sd")],
+                                           [np.std([100,120],ddof=1)/110,np.std([0,1/3],ddof=1),0])
             self.assertTrue(all(r["qc"] == "ok" for r in read_rows(reduced / "measurements.csv")))

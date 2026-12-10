@@ -3,24 +3,29 @@ import json
 from pathlib import Path
 import numpy as np
 
+# 集中定义工程根目录、类别与通道顺序，供仿真、训练和预测共用。
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = ("algae", "quartz", "PS")
 CHANNELS = ("Tapp", "q", "u")
 
 
+# 允许读取带 UTF-8 BOM 的配置文件，例如从 Windows 编辑器保存的 JSON。
 def read_config(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
+# 写出 UTF-8 JSON。禁用 NaN 等非标准 JSON 数值，便于其他程序读取。
 def write_json(path, data):
     Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
 
+# 将 CSV 读成字典列表，列名是键，数值转换由调用方按字段处理。
 def read_rows(path):
     with Path(path).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
+# 采用首行的键确定输出列，UTF-8 BOM 方便在 Windows 上打开结果表。
 def write_rows(path, rows):
     if not rows:
         raise ValueError(f"No rows to export: {path}")
@@ -30,6 +35,7 @@ def write_rows(path, rows):
         writer.writerows(rows)
 
 
+# 取启用的激光线，优先采用实测中心波长，缺失时使用标称值。
 def laser_lines(path):
     rows = read_rows(path)
     active = [r for r in rows if r["enabled"] == "1"]
@@ -39,16 +45,20 @@ def laser_lines(path):
     return np.sort(values)
 
 
-def save_dataset(path, cube, nm, ids, groups, days, labels, domain):
+# 仿真与实测共用的数据格式。X 的轴依次是样品、波长、Tapp/q/u 三个通道。
+def save_dataset(path, cube, nm, ids, groups, days, labels, domain, schema="absolute-linear-v1"):
     arrays = dict(X=np.asarray(cube, dtype=float), nm=np.asarray(nm, dtype=float),
                   sample=np.asarray(ids, dtype=str), group=np.asarray(groups, dtype=str),
                   day=np.asarray(days, dtype=str), label=np.asarray(labels, dtype=str),
-                  domain=np.asarray(domain))
+                  domain=np.asarray(domain),schema=np.asarray(schema))
     validate(arrays)
     np.savez_compressed(path, **arrays)
 
 
+# 检查数组形状、严格递增的波长和唯一的样品号。允许 NaN 表示缺测，但拒绝无穷值。
 def validate(d):
+    if str(d.get("schema","absolute-linear-v1")) not in ("absolute-linear-v1","blank-linear-v2"):
+        raise ValueError("Legacy three-channel commands require a compatible linear-Stokes dataset.")
     x, nm = d["X"], d["nm"]
     if x.ndim != 3 or nm.ndim != 1 or x.shape[1:] != (len(nm), 3) or not len(x) or not len(nm):
         raise ValueError("Expected sample × wavelength × [Tapp,q,u].")
@@ -63,6 +73,7 @@ def validate(d):
         raise ValueError("Each sample ID must identify one preparation record.")
 
 
+# 读取可移植的 NumPy 二进制数据，再检查它是否符合项目的数据约定。
 def load_dataset(path):
     with np.load(path, allow_pickle=False) as f:
         result = {key: f[key] for key in f.files}
@@ -70,6 +81,7 @@ def load_dataset(path):
     return result
 
 
+# 逐条匹配所需的激光波长。只有调用方明确允许时才插值，最终选出的数据必须有效。
 def select_lines(x, nm, lines, interpolate=False):
     values = []
     for line in lines:

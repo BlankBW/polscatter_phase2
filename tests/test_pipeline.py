@@ -13,7 +13,9 @@ from polscatter.physics import kernel, observe, indices
 from polscatter.evaluate import partition, pipeline, transfer
 
 
+# 用可解析或可交叉验证的结果检查散射核和光谱覆盖。
 class PhysicsTests(unittest.TestCase):
+    # 比较全立体角积分和独立求解器的截面，再检查均匀双层球极限及零浓度。
     def test_scattering_cross_section_and_blank(self):
         # Spherical closed-surface integral, independent miepython efficiency and
         # homogeneous-index limit of a two-layer particle.
@@ -31,6 +33,7 @@ class PhysicsTests(unittest.TestCase):
         np.testing.assert_allclose(scalar,shells,rtol=1e-9)
         np.testing.assert_allclose(observe(scalar,0,.6,.4),[[1,.6,.4]])
 
+    # 检查波段缺失标记，并确认截取波长不会改动同一波长的材料参数。
     def test_coverage_and_grid_independence(self):
         cfg=read_config(ROOT/"config/study.json")
         waves=np.array([350.,400.,525.,800.])
@@ -43,10 +46,13 @@ class PhysicsTests(unittest.TestCase):
             self.assertTrue(np.all(materials[g][1:].imag>=0))
 
 
+# 用人工构造的 TIFF 验证扣暗、空白归一化、偏振分量和触顶筛除。
 class CameraTests(unittest.TestCase):
+    # 使用已知像素值拼成小幅马赛克，核对归约后特征及质控标记。
     def test_bracketed_blank_saturation_and_stokes(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)
+            # 把一个 2×2 偏振单元重复成小图并写成 TIFF。
             def image(name,cell):
                 a=np.tile(np.array(cell,dtype="uint8").reshape(2,2),(2,2))
                 Image.fromarray(a).save(p/(name+".tif"))
@@ -62,12 +68,17 @@ class CameraTests(unittest.TestCase):
             write_rows(p/"input.csv",[record,{**record,"sample_id":"y","sample_glob":"clip.tif"}])
             reduce_measurements(p/"input.csv",cfg,p/"out")
             measured=load_dataset(p/"out/spectra.npz")
-            np.testing.assert_allclose(measured["X"][0,0],[.4,.75,.1])
+            np.testing.assert_allclose(measured["X"][0,0],[.4,np.nan,np.nan],equal_nan=True)
+            self.assertEqual(str(measured["schema"]),"blank-linear-v2")
+            record=read_rows(p/"out/measurements.csv")[0]
+            np.testing.assert_allclose([float(record["q"]),float(record["u"])], [.75,.1])
             self.assertTrue(np.isnan(measured["X"][1]).all())
             self.assertEqual(read_rows(p/"out/measurements.csv")[1]["qc"],"saturated")
 
 
+# 检查两种模型打分、波长匹配和按日期留出。
 class ModelsTests(unittest.TestCase):
+    # 同一输入比较显式与合并打分，并检查仿真可插值、实测须匹配的分支。
     def test_affine_equivalence_and_lines(self):
         rng=np.random.default_rng(1)
         x=rng.normal(size=(48,18))
@@ -80,6 +91,7 @@ class ModelsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             select_lines(cube,np.array([500,510,520]),[505],False)
 
+    # 用人工数据检查三种训练策略都只在预留日期上评估。
     def test_transfer_uses_untouched_days(self):
         # Explicit numerical fixture; no test fixture is a reported experimental result.
         rng=np.random.default_rng(7)

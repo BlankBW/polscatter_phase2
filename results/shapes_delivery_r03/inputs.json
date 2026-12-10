@@ -1,0 +1,8 @@
+{
+  "pilot": "D:\\Desktop\\polscatter_phase2\\results\\shapes_525_final",
+  "pilot_design_id": "7c2231f00c81eae10660a4fd7ecc774666305e660435bdcf3339b9f10d7df1a4",
+  "pilot_kernel_sha256": "09c5647c25cfbce244c5aa89c23cda8bb266c2a06322f707bc697161cc7dca52",
+  "paired_kernel_sha256": "668ab05755fb8813a9c00f02170ecacfd038eeb36d9975a5277c3e9495155055",
+  "survey": "D:\\Desktop\\polscatter_phase2\\results\\shapes_spectral_survey_r01",
+  "survey_kernel_sha256": "2d95533999ad075585fe2cb4be05d6e9e54178f63888cd8bf20ff4c24fad79dd"
+}

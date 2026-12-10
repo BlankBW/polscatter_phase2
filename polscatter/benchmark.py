@@ -13,6 +13,7 @@ from threadpoolctl import threadpool_limits
 from .data import write_json
 
 
+# 从已训练模型提取标准化、可选 PCA 和 SVM 系数，保存时无需序列化 sklearn 对象。
 def coefficients(pipe):
     norm = pipe.named_steps["scale"]
     svm = pipe.named_steps["svm"]
@@ -24,6 +25,7 @@ def coefficients(pipe):
     return state
 
 
+# 把标准化、中心化、PCA 与 SVM 合成一次矩阵乘法加偏置，输入仍是完整特征。
 def fused(state):
     w, b = state["coef"], state["bias"].copy()
     if "projection" in state:
@@ -33,6 +35,7 @@ def fused(state):
     return dict(coef=w,bias=b-w@state["mean"],labels=state["labels"])
 
 
+# 显式模型依次变换再打分，合并后的模型直接打分。输出最后一轴按类别排列。
 def scores(state, x):
     if "scale" in state:
         x = (x-state["mean"])/state["scale"]
@@ -41,12 +44,15 @@ def scores(state, x):
     return x @ state["coef"].T + state["bias"]
 
 
+# 用后台线程定期采样进程的常驻内存 RSS，峰值是观测值，可能漏掉极短的峰值。
 class MemoryProbe:
     """Sample RSS at 1 ms and include boundary readings; peak is a sampled lower bound."""
+    # 进入计时区前记录基准 RSS 并启动采样。
     def __enter__(self):
         self.proc = psutil.Process()
         self.base = self.peak = self.proc.memory_info().rss
         self.stop = threading.Event()
+        # 大约每毫秒更新一次已观测到的最高内存。
         def monitor():
             while not self.stop.wait(0.001):
                 self.peak = max(self.peak,self.proc.memory_info().rss)
@@ -55,6 +61,7 @@ class MemoryProbe:
         self.t0 = perf_counter()
         return self
 
+    # 离开计时区时记录耗时、停止线程，并补读最终 RSS。
     def __exit__(self,*_):
         self.seconds = perf_counter()-self.t0
         self.stop.set()
@@ -62,6 +69,7 @@ class MemoryProbe:
         self.peak = max(self.peak,self.proc.memory_info().rss)
 
 
+# 在独立进程内测单条样品的推理耗时、模型文件大小和 RSS。
 def run(path, vector, result):
     # Each invocation is a clean process. No training data or sklearn models loaded.
     with threadpool_limits(limits=1):
@@ -69,6 +77,7 @@ def run(path, vector, result):
         with MemoryProbe() as probe:
             with np.load(path,allow_pickle=False) as f:
                 state = dict(f)
+            # 先预热，再记录一千次从特征到类别的时延；采集和模型读取不计入单次时延。
             for _ in range(100):
                 scores(state,x).argmax()
             times = np.empty(1000)

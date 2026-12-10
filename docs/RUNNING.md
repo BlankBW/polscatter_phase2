@@ -1,8 +1,10 @@
 # 阶段二中文运行说明
 
+形状配对、挡光环带、噪声训练和对应的原始 TIFF 清单见[形状仿真与同口径采集](SHAPES.md)。
+
 ## 在本机复核 2C
 
-打开 PowerShell，切到工程根目录。本机使用 Python 3.12.13，依赖版本见 [requirements.txt](requirements.txt)。
+打开 PowerShell，切到工程根目录。本机使用 Python 3.12.13，依赖版本见 [requirements.txt](../requirements.txt)。
 
 ```powershell
 Set-Location 'D:\Desktop\polscatter_phase2'
@@ -32,9 +34,9 @@ $py = '.\.venv\Scripts\python.exe'
 
 | C20 输出 | 本轮可核对的内容 |
 |---|---|
-| [predictions.csv](results/predict_check_r01/predictions.csv) | 每个输入样品一行，含类别和三类 SVM 决策分数，最大分数对应预测类别。共 216 行数据。 |
-| [scores_float32.npy](results/predict_check_r01/scores_float32.npy) | 按输入样品顺序保存 216 × 20 个 float32 主成分系数，每行 80 B。 |
-| [reconstructed.npz](results/predict_check_r01/reconstructed.npz) | 从上述系数逆变换的物理量。数组 `X` 为 216 × 401 × 3，附样品编号、波长、通道。 |
+| [predictions.csv](../results/predict_check_r01/predictions.csv) | 每个输入样品一行，含类别和三类 SVM 决策分数，最大分数对应预测类别。共 216 行数据。 |
+| [scores_float32.npy](../results/predict_check_r01/scores_float32.npy) | 按输入样品顺序保存 216 × 20 个 float32 主成分系数，每行 80 B。 |
+| [reconstructed.npz](../results/predict_check_r01/reconstructed.npz) | 从上述系数逆变换的物理量。数组 `X` 为 216 × 401 × 3，附样品编号、波长、通道。 |
 
 下列 PowerShell 命令复核刚生成的预测。两份 CSV 的行数不同，应按样品编号比较。预期为 216 条全量输出、45 条 C20 留出记录、0 条差异。
 
@@ -62,7 +64,7 @@ $diff = @($reference | Where-Object { $lookup[$_.sample] -ne $_.predicted })
 
 ### 上台前准备
 
-打印[三页现场记录单](output/pdf/phase2d_bench_record.pdf)。第 1 页按光路配置填写，第 2 页按 525 nm 复测批次填写，第 3 页按实际日期、每条启用激光各填一张。[525 nm 空清单](templates/phase2d_525/acquisition.csv)展示两次采集的目录安排。其中的 525 是计划波长，日期和设置编号留待现场填写。
+打印[三页现场记录单](../output/pdf/phase2d_bench_record.pdf)。第 1 页按光路配置填写，第 2 页按 525 nm 复测批次填写，第 3 页按实际日期、每条启用激光各填一张。[525 nm 空清单](../templates/phase2d_525/acquisition.csv)展示两次采集的目录安排。其中的 525 是计划波长，日期和设置编号留待现场填写。
 
 在工程根目录的 PowerShell 中建批。下面以一条 525 nm 激光为例。将批次名换成实际配置编号和序号，`--lines` 后按现场启用情况填一个或多个波长（nm），按输入顺序对应 `line_01`、`line_02` 等目录。建批命令使用新的输出路径。
 
@@ -97,7 +99,7 @@ $rotationSign = Read-Host '输入本批记录的旋向（1 或 -1）'
 & $py phase2.py reduce "$batch/acquisition.csv" --camera "$batch/camera.json" --out "$batch/results/blanks_r01"
 ```
 
-先查 `measurements.csv` 每条记录的 `qc` 和 `saturated_pixels`，再查 `blank_variation.csv` 每个波长的有效日期数。程序先在各日对通过质控的前后空白参考值取平均，再计算日均值间的样本标准差。`Tapp_sd` 是日均参考强度标准差除以平均参考强度，`q_sd` 和 `u_sd` 是相应归一化偏振量的标准差。只汇总光路、介质和同波长采集条件一致的日期；当前程序按波长与日期聚合，`settings_id` 供追溯，换配置后须拆分清单。
+先查 `measurements.csv` 每条记录的 `qc`、`polarization_valid` 和 `saturated_pixels`。当前 `blank_variation.csv` 仅使用标签为 blank 的独立样品位空白，按实际启用波长统计最终 Tapp、平行与垂直相对偏振的样本标准差；对应通道需要至少两个有效日期。日均前后参考亮度与偏振分量的波动另列在 `reference_drift.csv`。同一清单须使用匹配的光路、介质和采集设置。
 
 以下是**历史回放**命令，使用 12 月 1 日的配置和旋向。
 
@@ -105,4 +107,4 @@ $rotationSign = Read-Host '输入本批记录的旋向（1 或 -1）'
 & $py check_retest.py 'D:\Desktop\Polarization_Baseline_Kit\Phase1\20261201_R01' --camera config/camera.json --rotation-sign 1 --out results/phase1_retest_replay_r02
 ```
 
-输出 `angles.csv` 逐组记录帧数、触顶、Stokes 和相对角误差。`qc.json` 记录暗场统计、配置和两项验收条件的联合结果。旧批回放中，22.5° 误差 +3.551°、触顶 79 次，回零误差 +1.609°、触顶 62 次。新批应独立计算同一组指标。[历史回放](results/phase1_retest_replay_r01/angles.csv)
+输出 `angles.csv` 逐组记录帧数、触顶、Stokes 和相对角误差。`qc.json` 记录暗场统计、配置和两项验收条件的联合结果。旧批回放中，22.5° 误差 +3.551°、触顶 79 次，回零误差 +1.609°、触顶 62 次。新批应独立计算同一组指标。[历史回放](../results/phase1_retest_replay_r01/angles.csv)

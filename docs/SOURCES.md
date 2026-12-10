@@ -16,6 +16,22 @@
 | `imaging` | 偶数 ROI 内的 2×2 马赛克位置按配置映射。I=(I₀+I₄₅+I₉₀+I₁₃₅)/2，Q=I₀−I₉₀，U=I₄₅−I₁₃₅。线性求和与浮点扣暗可交换；偏振比值在扣暗后计算。DoLP=√(q²+u²)，AoLP=atan2(u,q)/2 模 180°。增益为单位值时使用理想分析器基线。 | [四通道偏振相机标定研究](https://amt.copernicus.org/articles/17/1419/2024/) · [polanalyser](https://github.com/elerac/polanalyser) · 实验室 Phase1 v01 的 `config_used.json`、`summary.csv` |
 | `evaluate / benchmark / deploy` | StandardScaler → 可选 PCA → LinearSVC。若 P 为 PCA 投影、μp 为 PCA 均值、z=(x−μ)/s，则得分 W[P(z−μp)]+b；合并成 Wraw x+braw。两种实现逐样品核对分数和标签。三分类且采用一对其余时，稠密乘加数为 dC 或 dk+kC。 | [PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html) · [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html) · [分组交叉验证](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) |
 
+## 非球形几何与证据边界
+
+| 模板 | 可追溯依据和适用范围 |
+|---|---|
+| 石英圆钝颗粒、棱角碎片 | Agrawal 等的天然泥沙水中小角实验区分了较圆钝和较多棱角的样品，粒径分级延伸至约 2 µm。Meland 等图 1 提供石英粉 SEM，干燥气溶胶粒径上限约 2.7 µm，在 470、550、660 nm、约 15°–172° 测量散射与偏振。使用这些观察选择代理形状；水中折射率和 0°–2° 响应由本项目计算。[水中天然泥沙](https://doi.org/10.1029/2007JC004403) · [石英 SEM 与偏振](https://doi.org/10.1029/2010JD014389) |
+| PS 块状碎片、薄片及球形基准 | Liu 等图 4A 比较了水中 10 µm PS 微球与 300 目不规则 PS，接收角 120°，两组粒径也有差异。Koestner 等图 1–3 记录了水中微塑料形貌、尺寸与散射特征，PS 含较多大于 100 µm 颗粒；角散射仪工作于 532 nm，公开的偏振差异以侧向和后向更明显。扁薄片为不规则片材的简化代理，未重建折叠细节，厚度取设计值。[水中 PS 偏振对照](https://doi.org/10.3389/fmars.2021.739683) · [水中微塑料光学数据](https://doi.org/10.1002/lol2.10387) |
+| 杆形、盘形双层藻 | Quirantes 与 Bernard 的双层球和同心包覆椭球模型给出形状与内部结构同时影响散射的受控算例，包括后向散射比较。此处复用项目既有藻群物性、核体积分数与水介质，3–4 µm 尺寸和轴比为设计点。没有为 525 nm 或 0°–2° 回填该文数值，也未为实验藻株标注形状分布。[包覆球与椭球模型](https://doi.org/10.1016/j.jqsrt.2004.05.031) |
+| 小角验证的可比量 | Slade 等用 532 nm 测量水中不规则粉砂和砂粒。体散射函数约覆盖 0.1°–150°，线偏振度覆盖 15°–150°。前向强度可作趋势对照，2° 内的形状偏振差保留为模拟预测。[作者原文](https://misclab.umeoce.maine.edu/ftp/classes/OO2017/readings/Slade_LISST-VSF_IEEE_2013.pdf) |
+| 求解器及单位 | 均匀扁椭球用 NASA Mishchenko Fortran 核的 PyTMatrix 0.3.2 接口。实际波长输入为介质内波长 µm，输入复折射率为颗粒/介质。任意形状与双层藻用 ADDA 1.4.0，令其等体积半径为 d/2，散射矩阵除以介质波数平方得到 µm²/sr。保存本研究使用的线偏振 I/Q/U 三阶子块；各取向、各粒径贡献在求偏振比之前累加。[NASA T-matrix](https://www.giss.nasa.gov/staff/mmishchenko/tmatrix/) · [PyTMatrix](https://github.com/jleinonen/pytmatrix) · [ADDA 官方发布](https://github.com/adda-team/adda/releases/tag/v1.4.0) |
+| 噪声与测量 | 光电子计数、暗读出与量化按相机线性响应模型设置；功率相关性、有效光电子数、位深、偏振轴、背景和噪声幅值全为配置中的设计参数。[EMVA 1288 线性模型](https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf) |
+
+几何模板编号、数值轴比、种子和求解口径见[形状设计](../config/shapes.json)及[运行说明](SHAPES.md)。`shared_fragment` 在石英和 PS 中使用完全相同的体素坐标。均匀扁椭球是跨材料数值对照。文献图像未用于复制具体颗粒的三维网格。
+
+- Agrawal 等图 3 可直接对照棱角较强的 Satluj 河沙和较圆钝的风成颗粒。图 5 比较 25–32 和 75–90 µm 两档的颗粒与球形对照。论文列出的 32 个探测环覆盖仪器角 0.0477°–9.46°，筛分样品在过滤水中测量。本文方法段未核实该台光源的具体波长，仪器环角也需经介质与光路换算后才可和本项目比较。[原文方法与图 3、5](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2007JC004403)
+- Liu 等图 1 给出 120° 接收光路，图 4A 给出球形与不规则 PS 的偏振统计。正文方法段未给出可核实的激光波长。Quirantes 与 Bernard 图 2 给出包覆旋转椭球的截面和轴比定义，图 3–5 使用无量纲尺寸参数作横轴，图 5 对应后向散射。这里用它们约束几何及建模方式，具体 525 nm、3 µm 的数值由项目独立求解。[PS 实验](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2021.739683/full) · [藻形理论的作者存档](https://www.ugr.es/~aquiran/ciencia/arti15.pdf)
+
 ## 文件溯源
 
 `data/eap` 的原始文件随仓库公开的 GPL-3.0 许可一并保存，均来自上述固定提交。SHA-256 为

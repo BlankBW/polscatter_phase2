@@ -1,0 +1,27 @@
+{
+  "template": "000-shared_fragment",
+  "diameter_um": 3.0,
+  "wavelength_count": 401,
+  "verified_mueller_wavelengths_nm": [
+    400.0,
+    450.0,
+    485.0,
+    525.0,
+    600.0,
+    645.0,
+    680.0,
+    740.0,
+    770.0,
+    800.0
+  ],
+  "spectrum": "direct DDA at each wavelength",
+  "solver": "ADDA v.1.4.0 (f34454d)",
+  "adda_sha256": "90c5f6d41fb7c43bc4de3bacc80751fdc4bf93678982e1a7ded1d0c4ea8e2b7a",
+  "voxel_grid": 24,
+  "orientations": 4,
+  "pilot": "D:\\Desktop\\polscatter_phase2\\results\\shapes_525_final",
+  "survey": "D:\\Desktop\\polscatter_phase2\\results\\shapes_spectral_survey_r01",
+  "role": "spectral interpolation benchmark at survey resolution",
+  "pilot_design_id": "7c2231f00c81eae10660a4fd7ecc774666305e660435bdcf3339b9f10d7df1a4",
+  "survey_design_id": "d422d639a9c3e3e225ed5095dae85aa6d02f032880d289efd9484f443d9f324c"
+}

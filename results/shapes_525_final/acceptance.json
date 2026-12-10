@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "mode": "pilot",
+  "design_id": "7c2231f00c81eae10660a4fd7ecc774666305e660435bdcf3339b9f10d7df1a4",
+  "adda_sha256": "90c5f6d41fb7c43bc4de3bacc80751fdc4bf93678982e1a7ded1d0c4ea8e2b7a",
+  "checks": 30,
+  "failed": 0
+}

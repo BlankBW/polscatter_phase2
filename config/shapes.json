@@ -1,0 +1,36 @@
+{
+  "seed": 525,
+  "pilot_diameter_um": 3.0,
+  "parent_diameters_um": [3.0, 3.25, 3.5, 3.75, 4.0],
+  "spectrum_nm": [400, 800, 1],
+  "algal_group": "Haptophytes: Prymnesiaceae",
+  "ring_edges_water_deg": [0, 0.25, 0.5, 1, 2],
+  "column_per_um2": [0.001, 0.002, 0.003],
+  "quadrature_orders": [3, 6],
+  "voxel_grids": [36, 48],
+  "shape_grid_overrides": {"shared_fragment":[64,80],"flake":[64,80],"disc":[48,64]},
+  "orientations": [16, 32],
+  "survey_anchors_nm": [400, 450, 525, 600, 680, 740, 800],
+  "survey_validation_nm": [485, 645, 770],
+  "survey_voxel_grid": 24,
+  "survey_orientations": 4,
+  "accept_relative_intensity": 0.05,
+  "accept_absolute_retention": 0.002,
+  "templates": [
+    {"name":"sphere", "geometry":"sphere", "axes":[1,1,1], "labels":["quartz","PS","algae"]},
+    {"name":"oblate_control", "geometry":"spheroid", "axes":[1,1,0.7], "labels":["quartz","PS"]},
+    {"name":"rounded_grain", "geometry":"rounded", "axes":[1,0.83,0.69], "labels":["quartz"]},
+    {"name":"shared_fragment", "geometry":"faceted", "axes":[1,0.72,0.58], "labels":["quartz","PS"]},
+    {"name":"flake", "geometry":"faceted", "axes":[1,0.84,0.25], "labels":["PS"]},
+    {"name":"rod", "geometry":"coated_ellipsoid", "axes":[1,0.48,0.48], "labels":["algae"]},
+    {"name":"disc", "geometry":"coated_ellipsoid", "axes":[1,1,0.38], "labels":["algae"]}
+  ],
+  "camera_design": {
+    "incident_dolp":0.75, "incident_aolp_deg":8,
+    "electrons_per_unit":8000, "electrons_per_dn":3, "bit_depth":12,
+    "bias_dn":32, "read_sd_e":2, "averaged_pixels_frames":100,
+    "between_sequence_power_sd":0.01, "within_sequence_power_sd":0.002,
+    "blocked_background":0.0002, "min_reference_dolp":0.05,
+    "noise_replicates":12
+  }
+}

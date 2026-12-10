@@ -1,0 +1,1 @@
+sample_id,group_id,day,label,shape,material_batch,split_role,wavelength_nm,settings_id,direct_dark_glob,direct_blank_before_glob,direct_sample_glob,direct_blank_after_glob,blocked_dark_glob,blocked_blank_before_glob,blocked_sample_glob,blocked_blank_after_glob

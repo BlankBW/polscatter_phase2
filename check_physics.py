@@ -7,6 +7,7 @@ from polscatter.data import ROOT, read_config, read_rows, write_rows
 from phase2 import new_run
 
 
+# 检验散射数值收敛。提供阶段一目录时，额外从原始帧回放旧批结果。
 def main():
     cli=argparse.ArgumentParser()
     cli.add_argument("--out",type=Path,required=True)
@@ -23,6 +24,7 @@ def main():
         rows=[]
         for d in [1,10,500]:
             inputs=(d,wavelengths,medium,mats["SiO2_control"],np.deg2rad(2))
+            # 用较低与较高的角积分阶数比较变化，再用细波长网格检查 1 nm 插值误差。
             low,_=kernel(*inputs,32,np.array([]),1,0)
             high,_=kernel(*inputs,2*(int(np.ceil(np.pi*d*medium.max()/.523*np.deg2rad(2)))+32),np.array([]),1,0)
             grid=np.arange(0,len(wavelengths),8)
@@ -32,6 +34,7 @@ def main():
                                  max_relative_quadrature_change=float(np.max(abs(low[:,col]/high[:,col]-1))),
                                  max_relative_1nm_interpolation_error=float(np.max(abs(interp/high[:,col]-1)))))
         write_rows(out/"numerical_convergence.csv",rows)
+        # 旧批回放使用当时的相位映射和 ROI，从 TIFF 重算 Stokes 与触顶数，对照原汇总。
         if args.phase1:
             run=args.phase1
             old=read_config(run/"results/v01/config_used.json")
