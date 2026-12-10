@@ -4,6 +4,7 @@
 
 | 要做的事 | 从这里开始 |
 |---|---|
+| 阅读全项目研究结果 | [2026-12-10 中文总结（Word）](docs/项目研究结果总结_2026-12-10.docx) |
 | 查看非球形石英、PS、双层藻配对和挡光环带实验 | [525 nm 配对图](results/shapes_delivery_r03/shape_contrasts.png) · [同一碎片材料差](results/shapes_delivery_r03/direct_fragment_contrast.png) · [仿真与运行说明](docs/SHAPES.md) · [形状与求解器来源](docs/SOURCES.md) |
 | 第一次读代码，了解模型、数据和每个文件的用途 | [工程逻辑与文件导读](docs/PROJECT_GUIDE.md) |
 | 接续研究、查当前阶段和待办 | [项目交接](STATE.md) |
